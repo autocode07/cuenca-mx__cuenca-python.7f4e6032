@@ -28,7 +28,7 @@ class ApiKey(Creatable, Queryable, Retrievable):
         return cast('ApiKey', cls._create())
 
     @classmethod
-    def deactivate(cls, api_key_id: str, minutes: int = 0) -> 'ApiKey':
+    def deactivate(cls, api_key_id: str, minutes: int=0) ->'ApiKey':
         """
         deactivate an ApiKey in a certain number of minutes. If minutes is
         negative, the API will treat it the same as 0. You can't deactivate
@@ -36,6 +36,7 @@ class ApiKey(Creatable, Queryable, Retrievable):
         locking you out. The deactivated key is returned so that you have the
         exact deactivated_at time.
         """
-        url = cls._resource + f'/{api_key_id}'
-        resp = session.delete(url, dict(minutes=minutes))
-        return cast('ApiKey', cls._from_dict(resp))
+        endpoint = f"{cls._resource}/{api_key_id}/deactivate"
+        data = {"minutes": minutes}
+        resp = session.patch(endpoint, data)
+        return cls(**resp)

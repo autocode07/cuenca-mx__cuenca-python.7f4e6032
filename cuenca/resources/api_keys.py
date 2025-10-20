@@ -24,8 +24,11 @@ class ApiKey(Creatable, Queryable, Retrievable):
         )
 
     @classmethod
+    @classmethod
     def create(cls) -> 'ApiKey':
-        return cast('ApiKey', cls._create())
+        """TODO: Implement this function"""
+        resp = session.post(cls._resource)
+        return cls(**resp)
 
     @classmethod
     def deactivate(cls, api_key_id: str, minutes: int = 0) -> 'ApiKey':

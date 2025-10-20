@@ -51,9 +51,10 @@ class Retrievable(Resource):
         return cls._from_dict(resp)
 
     def refresh(self):
-        new = self.retrieve(self.id)
-        for attr, value in new.__dict__.items():
-            setattr(self, attr, value)
+        """TODO: Implement this function"""
+        fresh_instance = self.__class__.retrieve(self.id)
+        self.__dict__.update(fresh_instance.__dict__)
+        return self
 
 
 class Creatable(Resource):

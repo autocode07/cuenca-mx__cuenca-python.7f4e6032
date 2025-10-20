@@ -57,9 +57,11 @@ class Retrievable(Resource):
 
 
 class Creatable(Resource):
+
     @classmethod
     def _create(cls, **data) -> Resource:
-        resp = session.post(cls._resource, data)
+        """TODO: Implement this function"""
+        resp = session.post(f'/{cls._resource}', data)
         return cls._from_dict(resp)
 
 

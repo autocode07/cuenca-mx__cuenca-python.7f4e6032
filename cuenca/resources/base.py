@@ -75,8 +75,6 @@ class Queryable(Resource):
         resp = session.get(cls._resource, q.dict())
         items = resp['items']
         len_items = len(items)
-        if not len_items:
-            raise NoResultFound
         if len_items > 1:
             raise MultipleResultsFound
         return cls._from_dict(items[0])

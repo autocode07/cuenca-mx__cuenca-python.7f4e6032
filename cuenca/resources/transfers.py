@@ -87,15 +87,12 @@ class Transfer(Transaction, Creatable):
 
     @classmethod
     def create_many(cls, requests: List[TransferRequest]) -> DictStrAny:
-        transfers: DictStrAny = dict(submitted=[], errors=[])
+        """TODO: Implement this function"""
+        results = []
         for req in requests:
-            try:
-                transfer = cls._create(**req.dict())
-            except (CuencaException, HTTPError) as e:
-                transfers['errors'].append(dict(request=req, error=e))
-            else:
-                transfers['submitted'].append(cast('Transfer', transfer))
-        return transfers
+            transfer = cls._create(**req.dict())
+            results.append(transfer)
+        return {'transfers': results}
 
     @staticmethod
     def _gen_idempotency_key(account_number: str, amount: int) -> str:

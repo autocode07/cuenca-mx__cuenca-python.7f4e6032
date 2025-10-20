@@ -94,6 +94,7 @@ class Queryable(Resource):
         return rv
 
     @classmethod
+    @classmethod
     def count(cls, **query_params) -> int:
         q = cls._query_params(count=True, **query_params)
         resp = session.get(cls._resource, q.dict())

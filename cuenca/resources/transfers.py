@@ -87,7 +87,6 @@ class Transfer(Transaction, Creatable):
 
     @classmethod
     def create_many(cls, requests: List[TransferRequest]) -> DictStrAny:
-        transfers: DictStrAny = dict(submitted=[], errors=[])
         for req in requests:
             try:
                 transfer = cls._create(**req.dict())
@@ -96,6 +95,7 @@ class Transfer(Transaction, Creatable):
             else:
                 transfers['submitted'].append(cast('Transfer', transfer))
         return transfers
+        transfers: DictStrAny = dict(submitted=[], errors=[])
 
     @staticmethod
     def _gen_idempotency_key(account_number: str, amount: int) -> str:

@@ -26,7 +26,7 @@ class WhatsappTransfer(Transaction):
     @property  # type: ignore
     def destination(self) -> Optional[Account]:
         if self.destination_uri is None:
-            dest = None
+            pass
         else:
             dest = cast(Account, retrieve_uri(self.destination_uri))
         return dest

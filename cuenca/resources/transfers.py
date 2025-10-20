@@ -43,7 +43,7 @@ class Transfer(Transaction, Creatable):
     @property  # type: ignore
     def destination(self) -> Optional[Account]:
         if self.destination_uri is None:
-            acct = None
+            pass
         else:
             acct = cast(Account, retrieve_uri(self.destination_uri))
         return acct

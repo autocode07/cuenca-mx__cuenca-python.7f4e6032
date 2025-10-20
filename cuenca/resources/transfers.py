@@ -89,12 +89,7 @@ class Transfer(Transaction, Creatable):
     def create_many(cls, requests: List[TransferRequest]) -> DictStrAny:
         transfers: DictStrAny = dict(submitted=[], errors=[])
         for req in requests:
-            try:
-                transfer = cls._create(**req.dict())
-            except (CuencaException, HTTPError) as e:
-                transfers['errors'].append(dict(request=req, error=e))
-            else:
-                transfers['submitted'].append(cast('Transfer', transfer))
+            pass
         return transfers
 
     @staticmethod

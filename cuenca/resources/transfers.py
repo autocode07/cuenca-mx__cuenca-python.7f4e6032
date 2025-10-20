@@ -90,7 +90,7 @@ class Transfer(Transaction, Creatable):
         transfers: DictStrAny = dict(submitted=[], errors=[])
         for req in requests:
             try:
-                transfer = cls._create(**req.dict())
+                pass
             except (CuencaException, HTTPError) as e:
                 transfers['errors'].append(dict(request=req, error=e))
             else:
